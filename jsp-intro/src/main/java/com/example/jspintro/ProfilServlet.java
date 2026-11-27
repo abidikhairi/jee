@@ -17,6 +17,7 @@ public class ProfilServlet extends HttpServlet {
             throws ServletException, IOException {
         request.setAttribute("prenom", "Amina");
         request.setAttribute("age", 21);
+
         request.getRequestDispatcher("/WEB-INF/views/profil.jsp")
                .forward(request, response);
     }

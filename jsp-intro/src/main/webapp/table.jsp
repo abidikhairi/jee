@@ -6,7 +6,7 @@
   <h1>Table de 7</h1>
   <ul>
     <% for (int i = 1; i <= 10; i++) { %>
-      <li>7 &times; <%= i %> = <%= 7 * i %></li>
+      <li>7 * <%= i %> = <%= 7 * i %></li>
     <% } %>
   </ul>
   <a href="index.jsp">Retour</a>
