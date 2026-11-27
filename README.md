@@ -9,8 +9,12 @@ a hands-on example web application and an introductory slide deck.
 | ---- | ----------- |
 | [`hello-world/`](hello-world/) | A minimal Jakarta EE 11 web app (Maven) with a Servlet and a JSP |
 | [`calculatrice/`](calculatrice/) | A calculator built with Servlets only, styled with Tailwind CSS |
+| [`jsp-intro/`](jsp-intro/) | A first JSP app for beginners: expressions, loops, a form, and Servlet-to-JSP forwarding |
+| [`mission-control/`](mission-control/) | A space mission dashboard with JSP views and JPA persistence |
 | [`presentation/introduction/`](presentation/introduction/) | A 10-slide introduction to Jakarta EE, Servlets, JSP, and Apache Tomcat |
+| [`presentation/jsp-intro/`](presentation/jsp-intro/) | A first lecture on JSP, for students new to it |
 | [`presentation/resume/`](presentation/resume/) | A revision deck on the main JEE concepts, focused on Servlets |
+| [`presentation/jsp-jpa/`](presentation/jsp-jpa/) | A lecture on JSP and JPA, based on Mission Control |
 
 ## Requirements
 
