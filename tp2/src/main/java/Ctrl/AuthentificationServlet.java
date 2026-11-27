@@ -15,14 +15,15 @@ import java.io.PrintWriter;
  */
 @WebServlet("/authentifier")
 public class AuthentificationServlet extends HttpServlet {
-	private static final long serialVersionUID = 1L;
-       
+
+    private UserStore store;
+
     /**
      * @see HttpServlet#HttpServlet()
      */
     public AuthentificationServlet() {
         super();
-        // TODO Auto-generated constructor stub
+        store = new UserStore();
     }
 
 
@@ -37,7 +38,7 @@ public class AuthentificationServlet extends HttpServlet {
         String password = request.getParameter("password");
 
         // b) Vérification des identifiants
-        if (email.equals("admin.fsjegj@gmail.com") && password.equals("jee2026")) {
+        if (store.find(email, password)) {
 
             // c) Création de la session
             HttpSession session = request.getSession();
