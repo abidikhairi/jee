@@ -7,6 +7,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.IOException;
+import java.io.PrintWriter;
 
 @WebServlet(name = "calc", urlPatterns = {"/calc"})
 public class CalcServlet extends HttpServlet {
@@ -17,6 +18,8 @@ public class CalcServlet extends HttpServlet {
         String b = req.getParameter("b");
 
         int ia = Integer.parseInt(a);
+
+
         int ib = Integer.parseInt(b);
 
         String op = req.getParameter("op");
@@ -38,7 +41,7 @@ public class CalcServlet extends HttpServlet {
             default:
                 res = -1;
         }
-
-        resp.getWriter().println("Resultat: " + res);
+        PrintWriter out = resp.getWriter();
+        out.println("Resultat: " + res);
     }
 }
