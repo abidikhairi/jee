@@ -1,10 +1,9 @@
 package com.example.feed;
 
+import jakarta.mail.internet.ContentType;
+import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
-import jakarta.servlet.http.HttpServlet;
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
-import jakarta.servlet.http.HttpSession;
+import jakarta.servlet.http.*;
 
 import java.io.IOException;
 
@@ -30,12 +29,14 @@ public class FeedServlet extends HttpServlet {
         session.removeAttribute(ERROR);
 
         resp.setContentType("text/html;charset=UTF-8");
-        resp.getWriter().print(Layout.page(req.getContextPath(), render(req.getContextPath(), user, error)));
+        resp.getWriter().print(
+                Layout.page(req.getContextPath(), render(req.getContextPath(), user, error))
+        );
     }
 
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws IOException {
-        req.setCharacterEncoding("UTF-8");
+        // req.setCharacterEncoding("UTF-8");
         HttpSession session = req.getSession();
 
         String author = clean(req.getParameter("author"));
@@ -51,7 +52,7 @@ public class FeedServlet extends HttpServlet {
             session.setAttribute(USER, author);
             store().add(author, text);
         }
-        resp.sendRedirect(req.getContextPath() + "/feed");
+        resp.sendRedirect(req.getContextPath() + "/feed"); // method=GET
     }
 
     private static String clean(String s) {

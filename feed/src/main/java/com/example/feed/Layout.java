@@ -6,6 +6,9 @@ import java.time.Instant;
 /** Shared HTML shell and small formatting helpers. */
 final class Layout {
 
+    /** Changes at every (re)start so browsers never keep a stale stylesheet (Maven stamps files with a 1980 date). */
+    private static final long VERSION = System.currentTimeMillis();
+
     private Layout() {
     }
 
@@ -18,13 +21,13 @@ final class Layout {
                   <meta name="viewport" content="width=device-width, initial-scale=1">
                   <title>Accueil / Feed</title>
                   <meta name="theme-color" content="#000000">
-                  <link rel="stylesheet" href="%s/css/styles.css">
+                  <link rel="stylesheet" href="%s/css/styles.css?v=%d">
                 </head>
                 <body class="min-h-screen bg-black font-sans text-zinc-100 antialiased">
                 %s
                 </body>
                 </html>
-                """.formatted(contextPath, body);
+                """.formatted(contextPath, VERSION, body);
     }
 
     /** Escape user-controlled text before writing it into HTML (prevents XSS). */
